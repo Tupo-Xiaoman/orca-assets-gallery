@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assets Gallery</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <select id="wsSelect" class="ws-select"></select>
+        <button id="viewToggle" class="icon-btn" aria-label="Toggle view">⊞</button>
+        <button id="refreshBtn" class="icon-btn" aria-label="Refresh">↻</button>
+      </div>
+
+      <div class="scope-tabs" role="tablist">
+        <button class="scope-tab" data-scope="all" aria-selected="true" data-i18n="scopeAll">All</button>
+        <button class="scope-tab" data-scope="workspace" aria-selected="false" data-i18n="scopeWs">Workspace</button>
+        <button class="scope-tab" data-scope="ai" aria-selected="false" data-i18n="scopeAi">AI Scratch</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="kind-pills" role="group">
+          <button class="pill" data-kind="all" aria-pressed="true" data-i18n="kindAll">All</button>
+          <button class="pill" data-kind="image" aria-pressed="false" data-i18n="kindImage">Images</button>
+          <button class="pill" data-kind="doc" aria-pressed="false" data-i18n="kindDoc">Docs</button>
+          <button class="pill" data-kind="video" aria-pressed="false" data-i18n="kindVideo">Videos</button>
+          <button class="pill" data-kind="web" aria-pressed="false" data-i18n="kindWeb">Web</button>
+        </div>
+        <span id="countBadge" class="count-badge">0</span>
+      </div>
+
+      <div class="search-row">
+        <input id="searchInput" type="search" />
+      </div>
+    </header>
+
+    <main id="content" class="content">
+      <div id="emptyState" class="empty" hidden>
+        <div class="empty-title" data-i18n="emptyTitle">No matching assets</div>
+        <div class="empty-sub" data-i18n="emptySub">Try another filter or click refresh to rescan</div>
+      </div>
+      <div id="grid" class="grid"></div>
+    </main>
+  </div>
+
+  <!-- Lightbox Preview Modal -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <div id="modalTitle" class="modal-title"></div>
+          <div id="modalMeta" class="modal-meta"></div>
+        </div>
+        <div class="modal-nav">
+          <button id="prevBtn" class="icon-btn">‹</button>
+          <button id="nextBtn" class="icon-btn">›</button>
+          <button id="closeBtn" class="icon-btn">✕</button>
+        </div>
+      </div>
+
+      <div id="modalStage" class="modal-stage">
+        <img id="modalImg" alt="" hidden />
+        <div id="modalPlaceholder" class="modal-placeholder" hidden></div>
+      </div>
+
+      <div id="modalPath" class="modal-path"></div>
+
+      <div class="modal-actions">
+        <button id="btnOpenOrca" class="primary-btn" data-i18n="openOrca">Open in Orca</button>
+        <button id="btnOpenExt" data-i18n="openExt">Open Externally</button>
+        <button id="btnReveal" data-i18n="reveal">Reveal Folder</button>
+        <button id="btnCopy" data-i18n="copyPath">Copy Path</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

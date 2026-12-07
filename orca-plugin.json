@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "assets-gallery",
+  "name": "Assets Gallery",
+  "version": "1.0.0",
+  "description": "Cross-platform (Windows-native, macOS, Linux) visual assets sidebar for Orca. Automatically discovers images, PPTX/DOCX/XLSX/PDF docs, videos, and HTML files in the active workspace and AI scratch folders — zero sqlite3 dependency, built-in lightbox preview, and one-click Open in Orca or Reveal in Explorer.",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.250"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker.mjs",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "Assets Gallery sidebar panel showing workspace and AI-generated images in Orca"
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshot-light.png",
+      "alt": "Assets Gallery in Orca right sidebar with grid thumbnails, source tabs, and filters"
+    }
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "gallery",
+        "title": "Assets Gallery",
+        "icon": "layers",
+        "entry": "ui/index.html",
+        "ui": "html"
+      }
+    ],
+    "events": [
+      { "on": "workspace.changed" },
+      { "on": "workspace.created" },
+      { "on": "workspace.removed" },
+      { "on": "agent.status.changed" }
+    ]
+  },
+  "capabilities": [
+    { "kind": "workspace:read" },
+    { "kind": "workspace:write" },
+    { "kind": "agent:read" },
+    { "kind": "storage:own" }
+  ],
+  "author": {
+    "name": "Tupo-Xiaoman",
+    "url": "https://github.com/Tupo-Xiaoman"
+  },
+  "repository": "https://github.com/Tupo-Xiaoman/orca-assets-gallery",
+  "homepage": "https://github.com/Tupo-Xiaoman/orca-assets-gallery"
+}
